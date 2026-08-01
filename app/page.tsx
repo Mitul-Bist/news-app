@@ -1,52 +1,52 @@
+'use client'
 import Image from "next/image";
 import Header from "../components/header/Header";
 import NewsElement from "../components/news/NewsElement"
 import Featured from "@/components/news/Featured";
+import HeroSection from "@/components/news/hero_section";
+import UKsection from "@/components/news/uttarakhand";
+import TopStories from "@/components/news/top_stories";
+import { useState, useEffect } from "react";
+
+interface newsItem {
+    _id: string;
+    title: string;
+    content: string[];
+    category: string;
+    imageURL: string;
+}
+
 
 export default function Home() {
+  const [news,setNews] = useState<newsItem[]>([]);
+
+  // GET NEWS ON INITIALIZATION 
+  useEffect(() => {
+    async function getNews(){
+      const params = new URLSearchParams({
+          limit : "20"
+      })
+      
+      const response = await fetch(`/api/news?${params}`);
+      const result = await response.json();
+      if(response.ok){
+        console.log(result);
+        setNews(result.news);
+      }
+    }
+    getNews();
+  }, [])
+
   return (
     <div>
       <Header />
-      <main className="mt-5 flex flex-row justify-center items-start">
-        {/* left row */}
-        <div className="w-1/5 mx-1">
-          <div className="text-2xl">Latest</div>
-          <NewsElement
-            image="../news_img/ukraine.jpg"
-            title="sikkim tunnel accident"
-          />
-          <NewsElement
-            image="../news_img/ukraine.jpg"
-            title="sikkim tunnel accident"
-          />
+      <div className="flex flex-col items-center">
+        <div className="w-5/6">
+          <HeroSection news={news}/>
+          <TopStories news={news}/>
+          <UKsection news={news}/>
         </div>
-
-
-        {/* center row */}
-        <Featured
-          image="../news_img/ukraine.jpg"
-          title="sikkim tunnel accident"
-          content=
-          {`Sikkim is a state in northeast India, bordered by Bhutan, Tibet and Nepal.
-          Part of the Himalayas, the area has a dramatic landscape that includes India’s 
-          highest mountain, 8,586m Kangchenjunga. Sikkim is`}
-        />
-
-
-
-        {/* right row */}
-        <div className="w-1/5 mx-1" >
-          <div className="text-2xl">India</div>
-          <NewsElement
-            image="../news_img/ukraine.jpg"
-            title="sikkim tunnel accident"
-          />
-          <NewsElement
-            image="../news_img/ukraine.jpg"
-            title="sikkim tunnel accident"
-          />
-        </div>
-      </main>
+      </div>
     </div>
   );
 }

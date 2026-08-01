@@ -1,8 +1,15 @@
-export default function NewsElement(props){
+'use client'
+
+interface newsProps {
+    image : string;
+    title : string;
+}
+
+export default function NewsElement({image, title} : newsProps){
     return(
-        <div className="w-full mt-1 aspect-square bg-olive-100 py-4 flex flex-col justify-between items-center shadow-md shadow-black/30">
-            <img className="w-7/8 aspect-7/5 shrink-0" src={props.image} alt="" />
-            <p className="">{props.title}</p>
+        <div className="w-full mt-1 py-4 px-5 flex flex-col justify-start items-center">
+            <img className="w-full aspect-7/4 shrink-0 object-cover" src={image} alt="" />
+            <p className="w-full text-left text-lg">{title}</p>
         </div>
     );
 }

@@ -1,9 +1,18 @@
-export default function Featured(props){
+'use client'
+
+interface newsProps {
+    image : string;
+    title : string;
+    content : string;
+}
+
+export default function Featured({image, title, content} : newsProps){
     return(
-        <div className="w-1/3 aspect-square bg-olive-100 py-4 flex flex-col justify-between items-center shadow-md shadow-black/30">
-            <img className="w-7/8 aspect-7/5 shrink-0" src={props.image} alt="" />
-            <p className="">{props.title}</p>
-            <p>{props.content}</p>
+        <div className="w-5/6 py-4 pr-2 flex flex-col justify-start items-center shadow-md ">
+            <img className="w-full aspect-7/5 shrink-0 object-cover" src={image} alt="" />
+            <p className="w-full text-3xl font-semibold mt-1 text-left">{title}</p>
+            <div className="w-full h-0.5 bg-gradient-to-r from-amber-500 to-white pr-5"></div>
+            <p className="w-full text-lg mt-1">{content}</p>
         </div>
     );
 }

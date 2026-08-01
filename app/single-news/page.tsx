@@ -1,8 +1,8 @@
+'use client'
 import Header from "@/components/header/Header";
 import NewsArticle from "@/components/news_article";
 import newsArr from "@/data/news-data";
  
-console.log(newsArr)
 
 const otherNews = [
     {
