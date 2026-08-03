@@ -86,10 +86,15 @@ export async function GET(req) {
 
     const category = searchParams.get("category");
     const limit = searchParams.get("limit");
+    const id = searchParams.get("id");
 
     let news;
 
-    if (!category) {
+    if(id && id !== ""){
+        // Article page - find single news by ID
+        news = await News.findById({ _id : id}).select({title : 1, content : 1, imageURL:1, _id:0}).lean();
+    }
+    else if (!category) {
         //  Home page
         news = await News.find({}).sort({ createdAt: -1 }).limit(20).select({title : 1, content : 1, imageURL:1 , _id:1, category : 1}).lean();
     }

@@ -22,22 +22,30 @@ export default function TopStories({ news }: newsProps) {
                 <div className="ml-2">
                     <NewsElement
                         image={news[5]?.imageURL}
-                        title={news[5]?.title} />
+                        title={news[5]?.title}
+                        id={news[5]?._id}
+                    />
                 </div>
                 <div className="ml-2">
                     <NewsElement
                         image={news[6]?.imageURL}
-                        title={news[6]?.title} />
+                        title={news[6]?.title}
+                        id={news[6]?._id}
+                    />
                 </div>
                 <div className="ml-2">
                     <NewsElement
                         image={news[7]?.imageURL}
-                        title={news[7]?.title} />
+                        title={news[7]?.title}
+                        id={news[7]?._id}
+                    />
                 </div>
                 <div className="ml-2">
                     <NewsElement
                         image={news[8]?.imageURL}
-                        title={news[8]?.title} />
+                        title={news[8]?.title}
+                        id={news[8]?._id}
+                    />
                 </div>
             </div>
         </div>

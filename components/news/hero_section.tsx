@@ -24,6 +24,7 @@ export default function HeroSection({ news }: newsProps) {
                 image={news[0]?.imageURL}
                 title={news[0]?.title}
                 content={news[0]?.content[0]}
+                id={news[0]?._id}
             />
 
             {/* COL 1 */}
@@ -33,10 +34,12 @@ export default function HeroSection({ news }: newsProps) {
                 <NewsElement
                     image={news[1]?.imageURL}
                     title={news[1]?.title}
+                    id={news[1]?._id}
                 />
                 <NewsElement
                     image={news[2]?.imageURL}
                     title={news[2]?.title}
+                    id={news[2]?._id}
                 />
             </div>
 
@@ -47,10 +50,12 @@ export default function HeroSection({ news }: newsProps) {
                 <NewsElement
                     image={news[3]?.imageURL}
                     title={news[3]?.title}
+                    id={news[3]?._id}
                 />
                 <NewsElement
                     image={news[4]?.imageURL}
                     title={news[4]?.title}
+                    id={news[4]?._id}
                 />
             </div>
 
