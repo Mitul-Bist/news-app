@@ -87,10 +87,17 @@ export async function GET(req) {
     const category = searchParams.get("category");
     const limit = searchParams.get("limit");
     const id = searchParams.get("id");
+    const type = searchParams.get("type");
 
     let news;
 
-    if(id && id !== ""){
+    if(type && type == "view-posts"){
+        // Admin Side - view posts
+        const page = Number(searchParams.get("page")) || 1;
+        const skip = (page - 1) * limit;
+        news = await News.find({}).sort({ createdAt: -1 }).skip(skip).limit(limit).select({title : 1, imageURL:1, _id:1, category : 1, createdAt : 1, updatedAt : 1}).lean();
+    }
+    else if(id && id !== ""){
         // Article page - find single news by ID
         news = await News.findById({ _id : id}).select({title : 1, content : 1, imageURL:1, _id:0}).lean();
     }

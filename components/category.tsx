@@ -39,7 +39,7 @@ export default function Category({ categoryName }: categoryProps) {
     return (
         <div className="flex flex-col items-center">
 
-            <h1 className="w-full text-center text-3xl font-semibold bg-amber-100">{categoryName}</h1>
+            <h1 className="my-3 w-full text-center text-3xl font-semibold bg-amber-100">{categoryName}</h1>
             <div className="flex flex-col justify-center mt-3 w-5/6">
 
                 <div className="flex flex-row ">

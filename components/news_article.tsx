@@ -24,7 +24,7 @@ export default function NewsArticle({newsObj} : newsProps) {
     return (
         <div className="w-5/8 bg-amber-100 flex-col justify-between items-center ml-30" >
             <h1 className="w-full font-bold text-5xl">{newsObj.title}</h1>
-            <img className="w-full aspect-7/5 shrink-0 mt-4 object-cover" src={newsObj.imageURL} alt="" />
+            <img className="w-full aspect-7/4 shrink-0 mt-4 object-cover" src={newsObj.imageURL} alt="" />
             <div className="text-lg">
                 {newsContent}
             </div>
