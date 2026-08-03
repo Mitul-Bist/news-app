@@ -96,11 +96,11 @@ export async function GET(req) {
     }
     else if (!category) {
         //  Home page
-        news = await News.find({}).sort({ createdAt: -1 }).limit(20).select({title : 1, content : 1, imageURL:1 , _id:1, category : 1}).lean();
+        news = await News.find({}).sort({ createdAt: -1 }).limit(limit).select({title : 1, content : 1, imageURL:1 , _id:1, category : 1}).lean();
     }
     else {
         // Category page
-        news = await News.find({ category : category}).sort({ createdAt: -1 }).limit(20).lean();
+        news = await News.find({ category : category}).sort({ createdAt: -1 }).limit(limit).select({title : 1, content : 1, imageURL:1 , _id:1}).lean();
     }
 
     console.log(news);

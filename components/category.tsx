@@ -1,12 +1,41 @@
 'use client'
 import NewsElement from "./news/NewsElement";
 import Featured from "./news/Featured";
+import { useState, useEffect } from "react";
 
 interface categoryProps {
     categoryName: string;
 }
 
+interface newsItem {
+    _id: string;
+    title: string;
+    content: string[];
+    category: string;
+    imageURL: string;
+}
+
 export default function Category({ categoryName }: categoryProps) {
+    const [news,setNews] = useState<newsItem[]>([]);
+
+    // GET NEWS ON INITIALIZATION 
+      useEffect(() => {
+        async function getNews(){
+          const params = new URLSearchParams({
+              limit : "10",
+              category : categoryName.toLowerCase()
+          })
+          
+          const response = await fetch(`/api/news?${params}`);
+          const result = await response.json();
+          if(response.ok){
+            console.log(result);
+            setNews(result.news);
+          }
+        }
+        getNews();
+      }, [])
+
     return (
         <div className="flex flex-col items-center">
 
@@ -15,10 +44,10 @@ export default function Category({ categoryName }: categoryProps) {
 
                 <div className="flex flex-row ">
                     <Featured
-                        image="/news_img/sikkim.jpg"
-                        title="tunnel collapses in uttarakhand. Several people injured"
-                        content=""
-                        id="nothing"
+                        image={news[0]?.imageURL}
+                        title={news[0]?.title}
+                        content={news[0]?.content[0]}
+                        id={news[0]?._id}
                     />
 
                     {/* COL 1 */}
@@ -26,14 +55,14 @@ export default function Category({ categoryName }: categoryProps) {
                         <div className="text-2xl px-5 font-semibold"></div>
                         <div className="mx-5 w-18 h-1 bg-amber-500 rounded-sm"></div>
                         <NewsElement
-                            image="/news_img/sikkim.jpg"
-                            title="tunnel collapses in uttarakhand. Several people injured"
-                            id="nothing"
+                            image={news[1]?.imageURL}
+                            title={news[1]?.title}
+                            id={news[1]?._id}
                         />
                         <NewsElement
-                            image="/news_img/sikkim.jpg"
-                            title="tunnel collapses in uttarakhand. Several people injured"
-                            id="nothing"
+                            image={news[2]?.imageURL}
+                            title={news[2]?.title}
+                            id={news[2]?._id}
                         />
                     </div>
 
@@ -42,14 +71,14 @@ export default function Category({ categoryName }: categoryProps) {
                         <div className="text-2xl px-5 font-semibold"></div>
                         <div className="mx-5 w-18 h-1 bg-amber-500 rounded-sm"></div>
                         <NewsElement
-                            image="/news_img/sikkim.jpg"
-                            title="tunnel collapses in uttarakhand. Several people injured"
-                            id="nothing"
+                            image={news[3]?.imageURL}
+                            title={news[3]?.title}
+                            id={news[3]?._id}
                         />
                         <NewsElement
-                            image="/news_img/sikkim.jpg"
-                            title="tunnel collapses in uttarakhand. Several people injured"
-                            id="nothing"
+                            image={news[4]?.imageURL}
+                            title={news[4]?.title}
+                            id={news[4]?._id}
                         />
                     </div>
 
@@ -62,27 +91,27 @@ export default function Category({ categoryName }: categoryProps) {
                     <div className="flex flex-row">
                         <div className="ml-2">
                             <NewsElement
-                                image="/news_img/sikkim.jpg"
-                                title="tunnel collapses in uttarakhand. Several people injured"
-                                id="nothing" />
+                                image={news[5]?.imageURL}
+                                title={news[5]?.title}
+                                id={news[5]?._id} />
                         </div>
                         <div className="ml-2">
                             <NewsElement
-                                image="/news_img/sikkim.jpg"
-                                title="tunnel collapses in uttarakhand. Several people injured"
-                                id="nothing" />
+                                image={news[6]?.imageURL}
+                                title={news[6]?.title}
+                                id={news[6]?._id} />
                         </div>
                         <div className="ml-2">
                             <NewsElement
-                                image="/news_img/sikkim.jpg"
-                                title="tunnel collapses in uttarakhand. Several people injured"
-                                id="nothing" />
+                                image={news[7]?.imageURL}
+                                title={news[7]?.title}
+                                id={news[7]?._id} />
                         </div>
                         <div className="ml-2">
                             <NewsElement
-                                image="/news_img/sikkim.jpg"
-                                title="tunnel collapses in uttarakhand. Several people injured"
-                                id="nothing" />
+                                image={news[0]?.imageURL}
+                                title={news[0]?.title}
+                                id={news[0]?._id} />
                         </div>
                     </div>
                 </div>
