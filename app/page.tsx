@@ -24,7 +24,8 @@ export default function Home() {
   useEffect(() => {
     async function getNews(){
       const params = new URLSearchParams({
-          limit : "20"
+          limit : "20",
+          type : "home"
       })
       
       const response = await fetch(`/api/news?${params}`);

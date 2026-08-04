@@ -50,7 +50,8 @@ export default function SingleNewsPage(){
     useEffect(() => {
         async function getNewsByID() {
             const params = new URLSearchParams({
-                id : id ? id : ""
+                id : id ? id : "",
+                type : "article"
             })
 
             const response = await fetch(`/api/news?${params}`)

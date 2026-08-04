@@ -9,6 +9,8 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
+// POST REQUEST
+
 export async function POST(req) {
     try {
         // Extract form data
@@ -79,6 +81,8 @@ export async function POST(req) {
     }
 }
 
+// GET REQUEST
+
 export async function GET(req) {
     await connectDB();
 
@@ -91,25 +95,129 @@ export async function GET(req) {
 
     let news;
 
-    if(type && type == "view-posts"){
+    // Admin side - view posts
+    // Admin side - update news
+    // Article - single news
+    // Home Page
+    // Category Page
+
+    if (type && type == "home") {
+        //  Home page
+        news = await News.find({})
+            .sort({ createdAt: -1 })
+            .limit(limit)
+            .select({ title: 1, content: 1, imageURL: 1, _id: 1, category: 1 })
+            .lean();
+    }
+    else if (type && type == "update") {
+        // Admin side - update news
+        news = await News.findById({ _id: id })
+            .select({ title: 1, content: 1, category: 1, imageURL: 1, imageID: 1, _id: 1 })
+            .lean();
+    }
+    else if (type && type == "view-posts") {
         // Admin Side - view posts
         const page = Number(searchParams.get("page")) || 1;
         const skip = (page - 1) * limit;
-        news = await News.find({}).sort({ createdAt: -1 }).skip(skip).limit(limit).select({title : 1, imageURL:1, _id:1, category : 1, createdAt : 1, updatedAt : 1}).lean();
+        news = await News.find({})
+            .sort({ createdAt: -1 })
+            .skip(skip).limit(limit)
+            .select({ title: 1, imageURL: 1, _id: 1, category: 1, createdAt: 1, updatedAt: 1 })
+            .lean();
     }
-    else if(id && id !== ""){
+    else if (type && type == "article") {
         // Article page - find single news by ID
-        news = await News.findById({ _id : id}).select({title : 1, content : 1, imageURL:1, _id:0}).lean();
+        news = await News.findById({ _id: id })
+            .select({ title: 1, content: 1, imageURL: 1, _id: 0 })
+            .lean();
     }
-    else if (!category) {
-        //  Home page
-        news = await News.find({}).sort({ createdAt: -1 }).limit(limit).select({title : 1, content : 1, imageURL:1 , _id:1, category : 1}).lean();
-    }
-    else {
+    else if (type && type == "category") {
         // Category page
-        news = await News.find({ category : category}).sort({ createdAt: -1 }).limit(limit).select({title : 1, content : 1, imageURL:1 , _id:1}).lean();
+        news = await News.find({ category: category })
+            .sort({ createdAt: -1 })
+            .limit(limit).select({ title: 1, content: 1, imageURL: 1, _id: 1 })
+            .lean();
     }
 
     console.log(news);
     return NextResponse.json({ message: "get request succesful", news: news });
+}
+
+// PATCH REQUEST
+
+export async function PATCH(req) {
+    try {
+        // Extract form data
+        const formData = await req.formData();
+
+        const id = formData.get("id");
+        const title = formData.get("title");
+        const content = formData.get("content");
+        const category = formData.get("category");
+        const file = formData.get("image");
+        const prevImageID = formData.get("prevImageID");
+
+        // make content array
+        let contentList;
+        if (content) {
+            contentList = content.split('\n').map((line) => line.trim()).filter((line) => line !== "");
+        }
+
+        let cloudinaryResponse;
+        if (file && file.size > 0) {
+            // convert to buffer - cloudinary upload method -> stream
+            const bytes = await file.arrayBuffer();
+            const imgBuffer = Buffer.from(bytes);
+
+
+            // Upload new img to cloud
+
+            cloudinaryResponse = await new Promise((resolve, reject) => {
+                cloudinary.uploader.upload_stream(
+                    {
+                        folder: 'news_articles',
+                        // Optional
+                        transformation: [{ quality: 'auto', fetch_format: 'auto' }]
+                    },
+                    (error, result) => {
+                        if (error) reject(error);
+                        else resolve(result);
+                    }
+                ).end(imgBuffer);
+            });
+
+            // delete old image
+            await cloudinary.uploader.destroy(prevImageID);
+        }
+
+        // Connect to mongodb
+        await connectDB();
+
+
+        // UPDATED news data to mongo
+
+        const news = await News.findById(id);
+
+        if (news) {
+            if (title && title !=="") news.title = title;
+            if (content && content.size !== 0) news.content = contentList;
+            if (category && category !=="") news.category = category;
+            if (file && file.size > 0) {
+                news.imageURL = cloudinaryResponse.secure_url,
+                news.imageID = cloudinaryResponse.public_id
+            }
+
+            await news.save();
+        }
+        else {
+            throw new Error("News Object not Found");
+        }
+
+        return NextResponse.json({ success: true, news: news }, { status: 201 })
+
+
+    } catch (error) {
+        console.error(error);
+        return NextResponse.json({ msg: error.message }, { status: 500 })
+    }
 }

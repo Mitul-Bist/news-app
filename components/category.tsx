@@ -23,7 +23,8 @@ export default function Category({ categoryName }: categoryProps) {
         async function getNews(){
           const params = new URLSearchParams({
               limit : "10",
-              category : categoryName.toLowerCase()
+              category : categoryName.toLowerCase(),
+              type : "category"
           })
           
           const response = await fetch(`/api/news?${params}`);

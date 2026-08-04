@@ -1,6 +1,8 @@
 'use client'
 import AdminHeader from "@/components/admin/header"
 import { useState, useEffect } from "react"
+import {Pencil, Trash2, Eye} from "lucide-react"
+import Link from "next/link"
 
 interface newsData {
     _id: string;
@@ -46,28 +48,43 @@ export default function View() {
         <div className=" ">
             <AdminHeader />
             <div className="w-full flex flex-col items-center">
-                <div>view posts</div>
-                <div className="w-5/6 flex flex-row justify-center">
-                    <div className="w-1/20 mx-2 border-2 border-amber-400">S.no</div>
-                    <div className="w-6/20 mx-2 border-2 border-amber-400">title</div>
-                    <div className="w-3/20 mx-2 border-2 border-amber-400">Category</div>
-                    <div className="w-4/20 mx-2 border-2 border-amber-400">Image</div>
-                    <div className="w-3/20 mx-2 border-2 border-amber-400">Date Created</div>
-                    <div className="w-3/20 mx-2 border-2 border-amber-400">Last Modified</div>
+                <div className="text-2xl font-semibold m-2">Most Recent</div>
+                <div className="w-5/6 flex flex-row justify-center border-y-2 border-y-amber-300 bg-amber-200">
+                    <div className="w-1/20 mx-2 text-lg ">S.no</div>
+                    <div className="w-6/20 mx-2 text-lg ">title</div>
+                    <div className="w-3/20 mx-2 text-lg ">Category</div>
+                    <div className="w-2/20 mx-2 text-lg ">Image</div>
+                    <div className="w-3/20 mx-2 text-lg ">Date Created</div>
+                    <div className="w-3/20 mx-2 text-lg ">Last Modified</div>
+                    <div className="w-2/20 mx-2 text-lg ">Action</div>
                 </div>
 
                 {
                     data.map((news, i) => {
                         return (
-                            <div className="w-5/6 flex flex-row justify-center">
-                                <div className="w-1/20 mx-2">{i+1}</div>
+                            <div className={`w-5/6 flex flex-row justify-center items-center ${i%2==0 ? "bg-slate-100" : "bg-white"}`}>
+                                <div className="w-1/20 mx-2">{i+1+(page-1)*10}</div>
                                 <div className="w-6/20 mx-2">{news.title}</div>
                                 <div className="w-3/20 mx-2">{news.category}</div>
-                                <div className="w-4/20 mx-2">
-                                    <img src={news.imageURL} className="w-1/2 object-cover aspect-square"/>
+                                <div className="w-2/20 mx-2">
+                                    <img src={news.imageURL} className="w-full object-cover aspect-square"/>
                                 </div>
                                 <div className="w-3/20 mx-2">{news.createdAt.slice(0,10)}</div>
                                 <div className="w-3/20 mx-2">{news.updatedAt.slice(0,10)}</div>
+                                <div className="w-2/20 mx-2 flex flex-row justify-around">
+                                    {/* VIEW */}
+                                    <Link href={`/single-news?id=${news._id}`}>
+                                        <Eye />
+                                    </Link>
+                                    {/* EDIT */}
+                                    <Link href={`/admin/update-news?id=${news._id}`}>
+                                        <Pencil />
+                                    </Link>
+                                    {/* DELETE */}
+                                    <Link href={`/single-news?id=${news._id}`}>
+                                        <Trash2 />
+                                    </Link>
+                                </div>
                             </div>
                         )
                     })

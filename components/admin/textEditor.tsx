@@ -1,12 +1,16 @@
 'use client'
 import { useState, useRef } from "react";
 
+// This Component is used for both CREATE & UPDATE of news item.
+
 interface editorProps {
     titleRef : React.RefObject<HTMLDivElement | null>;
     contentRef : React.RefObject<HTMLDivElement | null>;
+    prevTitle : string | null;
+    prevContent : string[] | null;
 }
 
-export default function Editor({titleRef , contentRef} : editorProps){
+export default function Editor({titleRef , contentRef, prevTitle, prevContent} : editorProps){
     const [titlePlaceholder, setTitlePlaceholder] = useState(false);
 
     function emptyPlaceholder(e :React.MouseEvent<HTMLDivElement>){
@@ -24,7 +28,7 @@ export default function Editor({titleRef , contentRef} : editorProps){
                 contentEditable
                 onClick={emptyPlaceholder}
             >
-                Add Title
+                {prevTitle ? prevTitle : "Add Title"}
             </div>
             <div 
                 className="text-lg text-slate-800 p-5 outline-none mt-3 ml-10" 
@@ -32,7 +36,13 @@ export default function Editor({titleRef , contentRef} : editorProps){
                 contentEditable
                 onClick={emptyPlaceholder}
             >
-                Add Para
+                {prevContent ? prevContent.map((para) => {
+                    return(
+                        <>
+                            <div>{para}</div><br />
+                        </>
+                    )
+                } ) : "Add Para"}
             </div>
         </div>
     );

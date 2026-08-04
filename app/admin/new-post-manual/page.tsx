@@ -49,7 +49,12 @@ export default function NewPost() {
         <>
             <AdminHeader />
             <main className="w-full flex flex-row">
-                <Editor titleRef={titleRef} contentRef={contentRef}/>
+                <Editor 
+                    titleRef={titleRef} 
+                    contentRef={contentRef} 
+                    prevTitle={null} 
+                    prevContent={null}
+                />
                 <Sidebar handleSubmit={handleSubmit} />
             </main>
         </>
