@@ -94,7 +94,7 @@ export async function GET(req) {
     const type = searchParams.get("type");
 
     let news;
-
+    let total;
     // Admin side - view posts
     // Admin side - update news
     // Article - single news
@@ -124,6 +124,8 @@ export async function GET(req) {
             .skip(skip).limit(limit)
             .select({ title: 1, imageURL: 1, _id: 1, category: 1, createdAt: 1, updatedAt: 1 })
             .lean();
+
+        total = await News.countDocuments({});
     }
     else if (type && type == "article") {
         // Article page - find single news by ID
@@ -140,7 +142,7 @@ export async function GET(req) {
     }
 
     console.log(news);
-    return NextResponse.json({ message: "get request succesful", news: news });
+    return NextResponse.json({ message: "get request succesful", news: news , total : total});
 }
 
 // PATCH REQUEST

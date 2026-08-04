@@ -16,6 +16,7 @@ interface newsData {
 export default function View() {
     const [data, setData] = useState<newsData[]>([]);
     const [page, setPage] = useState(1);
+    const [totalNewsItems, setTotalNewsItems] = useState(0);
     console.log("render");
 
     useEffect(() => {
@@ -31,15 +32,17 @@ export default function View() {
             if (response.ok) {
                 console.log(result);
                 setData(result.news);
-                console.log(data);
+                setTotalNewsItems(result.total);
             }
         }
 
         getNewsData();
     }, [page])
 
+    // gets next 10 pages
     function changePage(x: number) {
-        if (page + x > 0) {
+        console.log(totalNewsItems);
+        if (page + x > 0 && page + x <= Math.ceil(totalNewsItems / 10)) {
             setPage(prev => prev + x);
         }
     }
