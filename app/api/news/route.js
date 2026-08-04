@@ -1,7 +1,7 @@
 import connectDB from "../../../database/connectDB";
 import { v2 as cloudinary } from 'cloudinary';
 import News from "../../../model/News";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -199,12 +199,12 @@ export async function PATCH(req) {
         const news = await News.findById(id);
 
         if (news) {
-            if (title && title !=="") news.title = title;
+            if (title && title !== "") news.title = title;
             if (content && content.size !== 0) news.content = contentList;
-            if (category && category !=="") news.category = category;
+            if (category && category !== "") news.category = category;
             if (file && file.size > 0) {
                 news.imageURL = cloudinaryResponse.secure_url,
-                news.imageID = cloudinaryResponse.public_id
+                    news.imageID = cloudinaryResponse.public_id
             }
 
             await news.save();
@@ -215,6 +215,30 @@ export async function PATCH(req) {
 
         return NextResponse.json({ success: true, news: news }, { status: 201 })
 
+
+    } catch (error) {
+        console.error(error);
+        return NextResponse.json({ msg: error.message }, { status: 500 })
+    }
+}
+
+
+// DELETE REQUEST 
+
+export async function DELETE(req) {
+    try {
+        const searchParams = req.nextUrl.searchParams;
+        const id = searchParams.get("id");
+
+        if(!id || (id && id=="")){
+            throw new Error("inavlid ID for delete request");
+        }
+
+        await connectDB();
+
+        const deltedNews = await News.findByIdAndDelete(id);
+        
+        return NextResponse.json({ success: true, deletedNews: deltedNews }, { status: 200 })
 
     } catch (error) {
         console.error(error);
