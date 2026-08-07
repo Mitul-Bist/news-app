@@ -63,14 +63,14 @@ export default function Admin() {
                     <div className="flex flex-row items-cente text-2xl font-semibold rounded-sm">
                         <Link 
                             href={"/admin/new-post-manual"} 
-                            className="flex flex-col items-center bg-white m-3 p-1 px-8 rounded-sm hover:scale-105 transition-all">
+                            className="flex flex-col items-center text-slate-800 bg-white m-3 p-1 px-8 rounded-sm hover:scale-105 transition-all shadow-sm">
                             <div>Add Post</div>
                             <div className="text-base font-light">publish news</div>
                         </Link>
                         {/* <div className="bg-black/15 h-0.5 w-full"></div> */}
                         <Link 
                             href={"/admin/view-posts"} 
-                            className="flex flex-col items-center bg-white m-3 p-1 px-8 rounded-sm hover:scale-105 transition-all">
+                            className="flex flex-col items-center text-slate-800 bg-white m-3 p-1 px-8 rounded-sm hover:scale-105 transition-all shadow-sm">
                             <div>View All Posts</div>
                             <div className="text-base font-light">view edit delete</div>
                         </Link>
@@ -119,7 +119,7 @@ export default function Admin() {
 
             {/* RECENTLY PUBLISHED NEWS SECTION*/}
 
-            <div className="relative bottom-10 flex flex-col justify-center items-center ">
+            <div className="w-full relative bottom-10 flex flex-col justify-center items-center ">
 
                 <div className="text-2xl font-semibold m-2">Recently Published</div>
                 <div className="w-4/6 flex flex-row justify-around border-y-2 border-y-amber-300 bg-amber-200">
@@ -129,6 +129,10 @@ export default function Admin() {
                     <div className="w-2/20 mx-2 text-lg ">Image</div>
                     <div className="w-3/20 mx-2 text-lg ">Date Created</div>
                 </div>
+
+                {
+                    data.length == 0 && <div className="mt-3 text-xl font-semibold">Loading...</div>
+                }
 
                 {
                     data.map((news, i) => {

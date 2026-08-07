@@ -47,19 +47,19 @@ export default function View() {
         }
     }
 
-    async function deleteNews(id : string) {
+    async function deleteNews(id: string) {
         const confirmed = window.confirm(
             "Are you sure you want to delete this News Item?"
         )
 
-        if(!confirmed) return;
+        if (!confirmed) return;
 
         const params = new URLSearchParams({
-            id : id ? id : ""
+            id: id ? id : ""
         })
 
         const response = await fetch(`/api/news?${params}`, {
-            method : "DELETE"
+            method: "DELETE"
         });
         const result = await response.json();
 
@@ -82,6 +82,11 @@ export default function View() {
                     <div className="w-3/20 mx-2 text-lg ">Last Modified</div>
                     <div className="w-2/20 mx-2 text-lg ">Action</div>
                 </div>
+
+                {
+                    data.length == 0 && <div className="mt-3 text-xl font-semibold">Loading...</div>
+                }
+
 
                 {
                     data.map((news, i) => {

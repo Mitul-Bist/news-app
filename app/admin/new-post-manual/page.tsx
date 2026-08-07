@@ -13,7 +13,7 @@ export default function NewPost() {
         try {
             e.preventDefault();
 
-            const formData = await new FormData(e.currentTarget);
+            const formData = new FormData(e.currentTarget);
             
 
             const nzTitle = titleRef.current?.innerText;

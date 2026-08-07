@@ -27,7 +27,7 @@ export default function UKsection( {news} : newsProps) {
                     <Link href={`/single-news?id=${news[9]?._id}`} className="w-full mt-1 py-4 px-5 flex flex-col justify-start items-center">
                         <img className="w-full aspect-8/4 shrink-0 object-cover" src={news[9]?.imageURL} alt="" />
                         <h1 className="text-2xl font-semibold">{news[9]?.title}</h1>
-                        <p className=" text-slate-700">
+                        <p className=" text-slate-700 line-clamp-4">
                             {news[9]?.content[0]}
                         </p>
                     </Link>
@@ -41,14 +41,14 @@ export default function UKsection( {news} : newsProps) {
                             id={news[10]?._id}
                         />
                     </div>
-                    <div className="ml-2 w-full">
+                    <div className="ml-2 mt-2 w-full">
                         <NewsElementHorizontal
                             image={news[11]?.imageURL}
                             title={news[11]?.title} 
                             id={news[11]?._id}
                         />
                     </div>
-                    <div className="ml-2 w-full">
+                    <div className="ml-2 mt-2 w-full">
                         <NewsElementHorizontal
                             image={news[12]?.imageURL}
                             title={news[12]?.title} 
