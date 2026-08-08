@@ -91,6 +91,7 @@ export async function GET(req) {
     const category = searchParams.get("category");
     const limit = searchParams.get("limit");
     const id = searchParams.get("id");
+    const slug = searchParams.get("slug");
     const type = searchParams.get("type");
 
     let news;
@@ -106,13 +107,13 @@ export async function GET(req) {
         news = await News.find({})
             .sort({ createdAt: -1 })
             .limit(limit)
-            .select({ title: 1, content: 1, imageURL: 1, _id: 1, category: 1 })
+            .select({ title: 1, content: 1, imageURL: 1, _id: 1, category: 1, slug : 1 })
             .lean();
     }
     else if (type && type == "update") {
         // Admin side - update news
         news = await News.findById({ _id: id })
-            .select({ title: 1, content: 1, category: 1, imageURL: 1, imageID: 1, _id: 1 })
+            .select({ title: 1, content: 1, category: 1, imageURL: 1, imageID: 1, _id: 1 , slug : 1})
             .lean();
     }
     else if (type && type == "view-posts") {
@@ -122,22 +123,22 @@ export async function GET(req) {
         news = await News.find({})
             .sort({ createdAt: -1 })
             .skip(skip).limit(limit)
-            .select({ title: 1, imageURL: 1, _id: 1, category: 1, createdAt: 1, updatedAt: 1 })
+            .select({ title: 1, imageURL: 1, _id: 1, category: 1, createdAt: 1, updatedAt: 1 , slug : 1 })
             .lean();
 
         total = await News.countDocuments({});
     }
     else if (type && type == "article") {
-        // Article page - find single news by ID
-        news = await News.findById({ _id: id })
-            .select({ title: 1, content: 1, imageURL: 1, _id: 0 })
+        // Article page - find single news by Slug
+        news = await News.findOne({ slug : slug })
+            .select({ title: 1, content: 1, imageURL: 1, _id: 0})
             .lean();
     }
     else if (type && type == "category") {
         // Category page
         news = await News.find({ category: category })
             .sort({ createdAt: -1 })
-            .limit(limit).select({ title: 1, content: 1, imageURL: 1, _id: 1 })
+            .limit(limit).select({ title: 1, content: 1, imageURL: 1, _id: 1 , slug :  1})
             .lean();
     }
 
@@ -158,6 +159,7 @@ export async function PATCH(req) {
         const category = formData.get("category");
         const file = formData.get("image");
         const prevImageID = formData.get("prevImageID");
+        const slug = formData.get("slug");
 
         // make content array
         let contentList;
@@ -208,6 +210,7 @@ export async function PATCH(req) {
                 news.imageURL = cloudinaryResponse.secure_url,
                     news.imageID = cloudinaryResponse.public_id
             }
+            if (slug && slug !== "") news.slug = slug;
 
             await news.save();
         }

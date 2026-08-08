@@ -14,6 +14,7 @@ interface newsItem {
     content: string[];
     category: string;
     imageURL: string;
+    slug : string;
 }
 
 

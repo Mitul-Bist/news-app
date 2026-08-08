@@ -11,6 +11,7 @@ interface newsData {
     imageURL: string;
     createdAt: string;
     updatedAt: string;
+    slug: string;
 }
 
 export default function View() {
@@ -102,7 +103,7 @@ export default function View() {
                                 <div className="w-3/20 mx-2">{news.updatedAt.slice(0, 10)}</div>
                                 <div className="w-2/20 mx-2 flex flex-row justify-around">
                                     {/* VIEW */}
-                                    <Link href={`/single-news?id=${news._id}`}>
+                                    <Link href={`/news/${news.slug}`}>
                                         <Eye />
                                     </Link>
                                     {/* EDIT */}

@@ -8,6 +8,7 @@ interface newsItem {
     content: string[];
     category: string;
     imageURL: string;
+    slug: string;
 }
 
 interface newsProps {
@@ -25,6 +26,7 @@ export default function HeroSection({ news }: newsProps) {
                 title={news[0]?.title}
                 content={news[0]?.content[0]}
                 id={news[0]?._id}
+                slug={news[0]?.slug}
             />
 
             {/* COL 1 */}
@@ -35,11 +37,13 @@ export default function HeroSection({ news }: newsProps) {
                     image={news[1]?.imageURL}
                     title={news[1]?.title}
                     id={news[1]?._id}
+                    slug={news[1]?.slug}
                 />
                 <NewsElement
                     image={news[2]?.imageURL}
                     title={news[2]?.title}
                     id={news[2]?._id}
+                    slug={news[2]?.slug}
                 />
             </div>
 
@@ -51,11 +55,13 @@ export default function HeroSection({ news }: newsProps) {
                     image={news[3]?.imageURL}
                     title={news[3]?.title}
                     id={news[3]?._id}
+                    slug={news[3]?.slug}
                 />
                 <NewsElement
                     image={news[4]?.imageURL}
                     title={news[4]?.title}
                     id={news[4]?._id}
+                    slug={news[4]?.slug}
                 />
             </div>
 

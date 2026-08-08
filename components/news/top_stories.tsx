@@ -7,6 +7,7 @@ interface newsItem {
     content: string[];
     category: string;
     imageURL: string;
+    slug: string;
 }
 
 interface newsProps {
@@ -24,6 +25,7 @@ export default function TopStories({ news }: newsProps) {
                         image={news[5]?.imageURL}
                         title={news[5]?.title}
                         id={news[5]?._id}
+                        slug={news[5]?.slug}
                     />
                 </div>
                 <div className="ml-2">
@@ -31,6 +33,7 @@ export default function TopStories({ news }: newsProps) {
                         image={news[6]?.imageURL}
                         title={news[6]?.title}
                         id={news[6]?._id}
+                        slug={news[6]?.slug}
                     />
                 </div>
                 <div className="ml-2">
@@ -38,6 +41,7 @@ export default function TopStories({ news }: newsProps) {
                         image={news[7]?.imageURL}
                         title={news[7]?.title}
                         id={news[7]?._id}
+                        slug={news[7]?.slug}
                     />
                 </div>
                 <div className="ml-2">
@@ -45,6 +49,7 @@ export default function TopStories({ news }: newsProps) {
                         image={news[8]?.imageURL}
                         title={news[8]?.title}
                         id={news[8]?._id}
+                        slug={news[8]?.slug}
                     />
                 </div>
             </div>

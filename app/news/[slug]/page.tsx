@@ -2,28 +2,29 @@
 import Header from "@/components/header/Header";
 import NewsArticle from "@/components/news_article";
 import { useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useState, useEffect } from "react";
  
 
 const otherNews = [
     {
-        thumbnail : "news_img/sikkim.jpg",
+        thumbnail : "/news_img/sikkim.jpg",
         title : "Sikkim tunnel collapse toll rises to 20, rescue operations continue"
     },
     {
-        thumbnail : "news_img/ukraine.jpg",
+        thumbnail : "/news_img/ukraine.jpg",
         title : "Four Indians killed in attack on ship leaving Ukraine's Odesa, New Delhi says"
     },
     {
-        thumbnail : "news_img/mussorie.jpg",
+        thumbnail : "/news_img/mussorie.jpg",
         title : "Heavy Rains Cause Major Cracks, Shut Dehradun-Mussoorie Road"
     },
     {
-        thumbnail : "news_img/skyroot.jpg",
+        thumbnail : "/news_img/skyroot.jpg",
         title : "Skyroot’s Vikram-1 success shows it’s time for ISRO to redefine its role"
     },
     {
-        thumbnail : "news_img/RG3.jpg",
+        thumbnail : "/news_img/RG3.jpg",
         title : "After Dharna And Detention, Rahul Gandhi's Five Demands To The Centre"
     }
 ]
@@ -44,17 +45,19 @@ interface newsObj {
 export default function SingleNewsPage(){
     const [news, setNews] = useState<newsObj>({title : "" , content :[] , imageURL : ""});
     const searchParams = useSearchParams();
+    const params = useParams();
+    const slug = params.slug as string;
 
-    const id = searchParams.get('id');
+
 
     useEffect(() => {
         async function getNewsByID() {
-            const params = new URLSearchParams({
-                id : id ? id : "",
+            const searchParams = new URLSearchParams({
+                slug :  slug,
                 type : "article"
             })
 
-            const response = await fetch(`/api/news?${params}`)
+            const response = await fetch(`/api/news?${searchParams}`)
             const result = await response.json();
             if(response.ok){
                 console.log(result);
