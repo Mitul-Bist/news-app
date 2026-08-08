@@ -1,0 +1,35 @@
+const slugArr =
+    [
+        "neeraj-chopra-yashvir-singh-commonwealth-javelin-final",
+        "ferran-torres-spain-world-cup-champions",
+        "jantar-mantar-cjp-parliament-march",
+        "uttarakhand-heavy-rains-char-dham-yatra-halted",
+        "bktc-employee-arrested-badrinath-donation-theft",
+        "government-meta-algorithmic-bias-public-order-concerns",
+        "cm-vijay-rs340-crore-drinking-water-allocation",
+        "sonam-wangchuk-centre-no-fir-assurance",
+        "bts-boycotts-2027-grammys-asian-pop-category",
+        "spider-man-brand-new-day-review-tom-holland",
+        "peru-ex-president-ollanta-humala-conviction-quashed",
+        "lok-sabha-passes-births-deaths-amendment-bill-2026",
+        "commercial-lpg-price-cut-aviation-fuel-price-hike",
+        "dehradun-bridge-approach-road-caves-in-heavy-rain",
+        "bjp-2027-uttarakhand-cm-dhami-nitin-nabin",
+        "nhai-delhi-dehradun-expressway-cave-in-drainage-issue",
+        "uttarakhand-heavy-rain-highways-shut-sdrf-rescue",
+        "badrinath-temple-donation-misappropriation-probe",
+        "rahul-gandhi-paper-leak-industry",
+        "india-gaza-war-crimes-israeli-defense-shipments-amnesty",
+        "uttarakhand-birth-waiting-homes-rs300-daily-allowance",
+        "firefighting-helicopters-collision-athens-wildfires",
+        "trump-pauses-iran-military-strikes",
+        "nirmal-purja-broad-peak-avalanche",
+        "ajinkya-rahane-big-stage-crisis-man",
+        "supreme-court-july-20-violence-accountability-plea",
+        "india-glasgow-commonwealth-games-campaign",
+        "arvind-kejriwal-march-pm-residence-e20-fuel-policy",
+        "prashant-kishor-bankipur-assembly-bypoll-lead",
+        "cockroach-movement-abhijeet-dipke-ashutosh-ranka-saurav-das"
+    ]
+
+export default slugArr

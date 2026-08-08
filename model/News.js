@@ -18,6 +18,9 @@ const NewsSchema = new mongoose.Schema({
     },
     imageID: {
         type: String,
+    },
+    slug: {
+        type: String,
     }
     ,
     },

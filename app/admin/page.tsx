@@ -88,7 +88,8 @@ export default function Admin() {
                         <div>Total Articles</div>
                         <div><Newspaper></Newspaper></div>
                     </div>
-                    <div className="text-xl font-semibold">{totalNewsItems} articles Posted</div>
+                    <div className="text-slate-900 text-4xl font-semibold mt-8">{totalNewsItems}</div>
+                    <div className="text-slate-700">articles Posted</div>
                 </div>
 
                 <div className="w-70 h-40 bg-white rounded-md m-5 p-5 shadow-md">
@@ -96,7 +97,8 @@ export default function Admin() {
                         <div>Administrators</div>
                         <div><UserStar></UserStar></div>
                     </div>
-                    <div className="text-xl font-semibold">X admins</div>
+                    <div className="text-slate-900 text-4xl font-semibold mt-8">X </div>
+                    <div className="text-slate-700">admins</div>
                 </div>
 
                 <div className="w-70 h-40 bg-white rounded-md m-5 p-5 shadow-md">
@@ -104,7 +106,8 @@ export default function Admin() {
                         <div>Media Storage</div>
                         <div><Server></Server></div>
                     </div>
-                    <div className="text-xl font-semibold">{storage}% free Space Remaining</div>
+                    <div className="text-slate-900 text-4xl font-semibold mt-8">{storage}%</div>
+                    <div className="text-slate-700">free Space Remaining</div>
                 </div>
 
                 <div className="w-70 h-40 bg-white rounded-md m-5 p-5 shadow-md">
@@ -112,7 +115,8 @@ export default function Admin() {
                         <div>Bandwidth used</div>
                         <div><ArrowDownUp></ArrowDownUp></div>
                     </div>
-                    <div className="text-xl font-semibold">{bandwidth}% Bandwidth Remaining</div>
+                    <div className="text-slate-900 text-4xl font-semibold mt-8">{bandwidth}%</div>
+                    <div className="text-slate-700">Bandwidth Remaining</div>
                 </div>
 
             </div>
