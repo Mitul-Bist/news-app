@@ -1,6 +1,7 @@
 import NewsElementHorizontal from "./newsHorizontal";
 import NewsElement from "./NewsElement";
 import Link from "next/link";
+import { useState, useEffect } from "react";
 
 interface newsItem {
     _id: string;
@@ -16,6 +17,31 @@ interface newsProps {
 }
 
 export default function UKsection( {news} : newsProps) {
+        // fContent -> featured news Content
+        const [fContent, setFContent] = useState("");
+    
+        useEffect(() => {
+            async function getFeatured() {
+                if(!news) return;
+    
+                const searchParams = new URLSearchParams({
+                    id : news[9]._id,
+                    type : "featured"
+                })
+    
+                const response = await fetch(`/api/news?${searchParams}`);
+                const result = await response.json();
+    
+                console.log(result)
+    
+                if(response.ok){
+                    setFContent(result.news.content[0]);
+                }
+            }
+    
+            getFeatured();
+        },[news])
+
     return (
         <div className="mt-4 ">
             <div className="ml-5 text-2xl font-semibold">Uttarakhand</div>
@@ -29,7 +55,7 @@ export default function UKsection( {news} : newsProps) {
                         <img className="w-full aspect-8/4 shrink-0 object-cover" src={news[9]?.imageURL} alt="" />
                         <h1 className="text-2xl font-semibold">{news[9]?.title}</h1>
                         <p className=" text-slate-700 line-clamp-4">
-                            {news[9]?.content[0]}
+                            {fContent}
                         </p>
                     </Link>
                 </div>

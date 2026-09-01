@@ -107,7 +107,13 @@ export async function GET(req) {
         news = await News.find({})
             .sort({ createdAt: -1 })
             .limit(limit)
-            .select({ title: 1, content: 1, imageURL: 1, _id: 1, category: 1, slug : 1 })
+            .select({ title: 1, imageURL: 1, _id: 1, category: 1, slug : 1 })
+            .lean();
+    }
+    if (type && type == "featured"){
+        // Featured News Card
+        news = await News.findById(id)
+            .select({ title: 1, content: 1, imageURL: 1, _id: 1, category: 1, slug : 1})
             .lean();
     }
     else if (type && type == "update") {

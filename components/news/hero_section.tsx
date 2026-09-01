@@ -1,6 +1,8 @@
+'use client'
 import Header from "../header/Header";
 import NewsElement from "./NewsElement";
 import Featured from "./Featured";
+import { useEffect, useState } from "react";
 
 interface newsItem {
     _id: string;
@@ -16,7 +18,31 @@ interface newsProps {
 }
 
 export default function HeroSection({ news }: newsProps) {
-    console.log(news);
+    // fContent -> featured news Content
+    const [fContent, setFContent] = useState("");
+
+    useEffect(() => {
+        async function getFeatured() {
+            if(!news[0]) return;
+
+            const searchParams = new URLSearchParams({
+                id : news[0]._id,
+                type : "featured"
+            })
+
+            const response = await fetch(`/api/news?${searchParams}`);
+            const result = await response.json();
+
+            console.log(result)
+
+            if(response.ok){
+                setFContent(result.news.content[0]);
+            }
+        }
+
+        getFeatured();
+    },[news])
+
     return (
         <main className="mt-5 flex flex-row justify-center items-start">
 
@@ -24,7 +50,7 @@ export default function HeroSection({ news }: newsProps) {
             <Featured
                 image={news[0]?.imageURL}
                 title={news[0]?.title}
-                content={news[0]?.content[0]}
+                content={fContent}
                 id={news[0]?._id}
                 slug={news[0]?.slug}
             />
