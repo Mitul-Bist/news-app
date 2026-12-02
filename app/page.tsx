@@ -7,6 +7,7 @@ import HeroSection from "@/components/news/hero_section";
 import UKsection from "@/components/news/uttarakhand";
 import TopStories from "@/components/news/top_stories";
 import { useState, useEffect } from "react";
+import Footer from "@/components/header/Footer";
 
 interface newsItem {
     _id: string;
@@ -49,6 +50,7 @@ export default function Home() {
           <UKsection news={news}/>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

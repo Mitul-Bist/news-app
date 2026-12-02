@@ -1,5 +1,6 @@
 'use client'
 import Header from "@/components/header/Header";
+import Footer from "@/components/header/Footer";
 import NewsArticle from "@/components/news_article";
 import { useSearchParams } from "next/navigation";
 import { useParams } from "next/navigation";
@@ -86,6 +87,7 @@ export default function SingleNewsPage(){
                     </div>
                 </div>
             </div>
+            <Footer />
         </div>
     );
     

@@ -1,5 +1,6 @@
 'use client'
 import Header from "@/components/header/Header";
+import Footer from "@/components/header/Footer";
 import Category from "@/components/category";
 
 export default function Entertainment() {
@@ -7,6 +8,7 @@ export default function Entertainment() {
         <div>
             <Header />  
             <Category categoryName="Entertainment"/>
+            <Footer />
         </div>
     );
 }

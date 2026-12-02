@@ -43,10 +43,10 @@ export default function UKsection( {news} : newsProps) {
         },[news])
 
     return (
-        <div className="mt-4 ">
+        <div className="my-4 ">
             <div className="ml-5 text-2xl font-semibold">Uttarakhand</div>
             <div className="mx-5 h-0.5 bg-amber-500"></div>
-            <div className="flex flex-row w-full aspect-3/1">
+            <div className="flex flex-row w-full ">
                 <div className="w-1/2 ml-2">
                     {/* <NewsElement
                         image="/news_img/ukraine.jpg"
