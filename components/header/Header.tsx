@@ -4,27 +4,27 @@ import Link from "next/link";
 const sections = [
     { 
         sName : "Uttarakhand",
-        sLink : "/uttarakhand"
+        sLink : "/category/uttarakhand"
     },
     { 
         sName : "World",
-        sLink : "/world"
+        sLink : "/category/world"
     },
     { 
         sName : "India",
-        sLink : "/india"
+        sLink : "/category/india"
     },
     { 
         sName : "Sport",
-        sLink : "/sport"
+        sLink : "/category/sport"
     },
     { 
         sName : "Education",
-        sLink : "/education"
+        sLink : "/category/education"
     },
     { 
         sName : "Entertainment",
-        sLink : "/entertainment"
+        sLink : "/category/entertainment"
     },
 ]
 

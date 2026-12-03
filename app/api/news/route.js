@@ -129,7 +129,7 @@ export async function GET(req) {
         news = await News.find({})
             .sort({ createdAt: -1 })
             .skip(skip).limit(limit)
-            .select({ title: 1, imageURL: 1, _id: 1, category: 1, createdAt: 1, updatedAt: 1 , slug : 1 })
+            .select({ title: 1, imageURL: 1, imageID : 1, _id: 1, category: 1, createdAt: 1, updatedAt: 1 , slug : 1 })
             .lean();
 
         total = await News.countDocuments({});
@@ -240,11 +240,21 @@ export async function DELETE(req) {
     try {
         const searchParams = req.nextUrl.searchParams;
         const id = searchParams.get("id");
-
+        const imageID = searchParams.get("imageID");
+        
         if(!id || (id && id=="")){
             throw new Error("inavlid ID for delete request");
         }
-
+        
+        // Delete image from cloudinary 
+        if(imageID && imageID != ""){
+            const cloudRes = await cloudinary.uploader.destroy(imageID, {
+                invalidate: true, // Clears CDN cache
+            });
+            console.log("img deletion from CDN : ", cloudRes.result)
+        }
+        
+        // Delete record from MongoDB
         await connectDB();
 
         const deltedNews = await News.findByIdAndDelete(id);

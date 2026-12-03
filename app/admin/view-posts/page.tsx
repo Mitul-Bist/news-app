@@ -9,6 +9,7 @@ interface newsData {
     title: string;
     category: string;
     imageURL: string;
+    imageID : string;
     createdAt: string;
     updatedAt: string;
     slug: string;
@@ -48,7 +49,7 @@ export default function View() {
         }
     }
 
-    async function deleteNews(id: string) {
+    async function deleteNews(id: string, imageID: string) {
         const confirmed = window.confirm(
             "Are you sure you want to delete this News Item?"
         )
@@ -56,7 +57,8 @@ export default function View() {
         if (!confirmed) return;
 
         const params = new URLSearchParams({
-            id: id ? id : ""
+            id: id ? id : "",
+            imageID : imageID ? imageID : ""
         })
 
         const response = await fetch(`/api/news?${params}`, {
@@ -111,7 +113,7 @@ export default function View() {
                                         <Pencil />
                                     </Link>
                                     {/* DELETE */}
-                                    <div onClick={() => deleteNews(news._id)}>
+                                    <div onClick={() => deleteNews(news._id, news.imageID)}>
                                         <Trash2 />
                                     </div>
                                 </div>
