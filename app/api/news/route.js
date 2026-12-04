@@ -196,8 +196,13 @@ export async function PATCH(req) {
                 ).end(imgBuffer);
             });
 
-            // delete old image
-            await cloudinary.uploader.destroy(prevImageID);
+            // delete old image from CDN
+            if(prevImageID && prevImageID != ""){
+                const cloudRes = await cloudinary.uploader.destroy(prevImageID, {
+                invalidate: true, // Clears CDN cache
+            });
+            console.log("img deletion from CDN : ", cloudRes.result)
+        }
         }
 
         // Connect to mongodb
@@ -214,7 +219,7 @@ export async function PATCH(req) {
             if (category && category !== "") news.category = category;
             if (file && file.size > 0) {
                 news.imageURL = cloudinaryResponse.secure_url,
-                    news.imageID = cloudinaryResponse.public_id
+                news.imageID = cloudinaryResponse.public_id
             }
             if (slug && slug !== "") news.slug = slug;
 
