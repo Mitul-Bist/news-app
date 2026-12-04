@@ -48,9 +48,11 @@ export default function Sidebar({ handleSubmit, isProcessing }: formProps) {
 
                 {/* Submit */}
                 {isProcessing ?  
-                    <div className="flex flex-row justify-center bg-blue-600 w-full text-white rounded-sm px-4 py-2 mt-3">
-                        <div className="">Processing...</div>
-                        <div className="h-5 w-5 animate-spin rounded-full border-4 border-white border-t-transparent" />
+                    <div className="w-full px-4 py-2">
+                        <div className="flex flex-row justify-center bg-blue-600 w-full text-white rounded-sm px-4 py-2 mt-3">
+                            <div className="">Processing...</div>
+                            <div className="h-5 w-5 animate-spin rounded-full border-4 border-white border-t-transparent" />
+                        </div>
                     </div>
                     :
                     <div className="w-full px-4 py-2">

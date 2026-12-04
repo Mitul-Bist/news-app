@@ -231,7 +231,6 @@ export async function PATCH(req) {
 
         return NextResponse.json({ success: true, news: news }, { status: 201 })
 
-
     } catch (error) {
         console.error(error);
         return NextResponse.json({ msg: error.message }, { status: 500 })

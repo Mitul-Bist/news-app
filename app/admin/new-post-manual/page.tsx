@@ -4,11 +4,19 @@ import React from "react";
 import Editor from "@/components/admin/textEditor";
 import Sidebar from "@/components/admin/sidebar";
 import { useRef, useState } from "react";
+import {CircleCheck, CircleX } from "lucide-react";
 
 export default function NewPost() {
     const titleRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
     const [isProcessing, setIsProcessing] = useState(false);
+    const [postResponse, setPostResponse] = useState<{
+        complete : boolean,
+        status : number
+    }>({
+        complete : false,
+        status :  0
+    });
 
     async function sendData(e: React.SubmitEvent<HTMLFormElement>) {
         try {
@@ -30,6 +38,7 @@ export default function NewPost() {
 
             const result = await response.json();
 
+            uploadResponse(response.status);
             if (response.ok) {
                 console.log('Success', result);
             }
@@ -42,6 +51,13 @@ export default function NewPost() {
 
     }
 
+    async function uploadResponse(status : number) {
+        setPostResponse({complete : true, status : status});
+        setTimeout(()=> {
+            setPostResponse({complete : false, status : 0});
+        }, 3000)
+    }
+
     function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
         sendData(e);
@@ -50,6 +66,20 @@ export default function NewPost() {
     return (
         <>
             <AdminHeader />
+            {postResponse.complete ? 
+                (postResponse.status == 201) ? 
+                    <div className="absolute top-0 right-0 flex flex-row slide-in-right z-50 m-5 border border-gray-700 rounded bg-gray-200 text-black py-1 px-3">
+                        <div>article upload successful</div>
+                        <CircleCheck className="text-green-600 mx-1"/>
+                    </div>
+                    :
+                    <div className="absolute top-0 right-0 flex flex-row slide-in-right z-50 m-5 border border-gray-700 rounded bg-gray-200 text-black py-1 px-3">
+                        <div>article upload failed</div>
+                        <CircleX className="text-red-600 mx-1"/>
+                    </div>
+                :
+                null
+            }
             <main className="w-full flex flex-row">
                 <Editor 
                     titleRef={titleRef} 
