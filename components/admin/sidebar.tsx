@@ -2,20 +2,23 @@
 
 interface formProps {
     handleSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
+    isProcessing: boolean
 }
 
-export default function Sidebar({ handleSubmit }: formProps) {
+export default function Sidebar({ handleSubmit, isProcessing }: formProps) {
     return (
         <div className="w-1/5 h-screen bg-slate-100 text-center">
             <form className="flex flex-col items-center" onSubmit={handleSubmit}>
 
+                {/* Image */}
                 <div className="border-b-2 border-slate-300 px-4 py-2">
                     <label className="text-xl text-slate-900  font-medium" htmlFor="">Set Image</label>
                     <input
-                        className="bg-blue-500 w-60 text-white rounded-sm p-1 mt-3"
+                        className=" w-full text-black border rounded-sm py-2 px-3 mt-3"
                         type="file" accept="image/*" name="image" id="image" />
                 </div>
 
+                {/* Category */}
                 <div className="w-full border-b-2 border-slate-300 px-4 py-2">
                     <label className="text-xl text-slate-900  font-medium" htmlFor="category">
                         Category
@@ -34,16 +37,31 @@ export default function Sidebar({ handleSubmit }: formProps) {
                         <option value="entertainment">Entertainment</option>
                     </select>
                 </div>
-                
-                <div className="border-b-2 border-slate-300 px-4 py-2">
+
+                {/* Slug */}
+                <div className="w-full border-b-2 border-slate-300 px-4 py-2">
                     <label className="text-xl text-slate-900  font-medium" htmlFor="">Slug</label>
                     <input
-                        className="w-60 text-white rounded-sm p-1 mt-3 border border-black"
+                        className="w-full text-slate-900 rounded-sm py-2 px-3 mt-3 border border-black"
                         type="text" name="slug" id="slug" />
                 </div>
 
-
-                <button className="bg-blue-500 w-60 text-white rounded-sm p-1 mt-3" type="submit">POST</button>
+                {/* Submit */}
+                {isProcessing ?  
+                    <div className="flex flex-row justify-center bg-blue-600 w-full text-white rounded-sm px-4 py-2 mt-3">
+                        <div className="">Processing...</div>
+                        <div className="h-5 w-5 animate-spin rounded-full border-4 border-white border-t-transparent" />
+                    </div>
+                    :
+                    <div className="w-full px-4 py-2">
+                        <button 
+                            className="bg-blue-600 transition-colors duration-200 hover:bg-blue-500 w-full text-white rounded-sm px-4 py-2 mt-3" 
+                            type="submit"
+                        >
+                            POST
+                        </button>
+                    </div>
+                }
             </form>
         </div>
     );

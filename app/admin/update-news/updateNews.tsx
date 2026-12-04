@@ -20,6 +20,7 @@ export default function UpdatePost() {
     const contentRef = useRef<HTMLDivElement>(null);
     const [prevNews, setPrevNews] = useState<newsData | null>(null);
     const searchParams = useSearchParams();
+    const [isProcessing, setIsProcessing] = useState(false);
 
     const id = searchParams.get("id");
     console.log(id);
@@ -45,10 +46,9 @@ export default function UpdatePost() {
     async function updateData(e: React.SubmitEvent<HTMLFormElement>) {
         try {
             e.preventDefault();
-
+            setIsProcessing(true);
+            
             const formData = await new FormData(e.currentTarget);
-
-
             const nzTitle = titleRef.current?.innerText;
             const nzContent = contentRef.current?.innerText;
 
@@ -72,6 +72,8 @@ export default function UpdatePost() {
 
         } catch (error) {
             console.log(error)
+        } finally{
+            setIsProcessing(false);
         }
 
     }
@@ -91,7 +93,10 @@ export default function UpdatePost() {
                     prevContent={prevNews ? prevNews.content : null}
                     prevTitle={prevNews ? prevNews.title : null}
                 />
-                <Sidebar handleSubmit={handleSubmit} />
+                <Sidebar 
+                    handleSubmit={handleSubmit}
+                    isProcessing={isProcessing} 
+                 />
             </main>
         </>
     );

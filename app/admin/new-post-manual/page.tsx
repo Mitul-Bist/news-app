@@ -8,14 +8,14 @@ import { useRef, useState } from "react";
 export default function NewPost() {
     const titleRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
+    const [isProcessing, setIsProcessing] = useState(false);
 
     async function sendData(e: React.SubmitEvent<HTMLFormElement>) {
         try {
             e.preventDefault();
+            setIsProcessing(true);
 
             const formData = new FormData(e.currentTarget);
-            
-
             const nzTitle = titleRef.current?.innerText;
             const nzContent = contentRef.current?.innerText;
             
@@ -36,6 +36,8 @@ export default function NewPost() {
 
         } catch (error) {
             console.log(error)
+        } finally{
+            setIsProcessing(false);
         }
 
     }
@@ -55,7 +57,10 @@ export default function NewPost() {
                     prevTitle={null} 
                     prevContent={null}
                 />
-                <Sidebar handleSubmit={handleSubmit} />
+                <Sidebar 
+                    handleSubmit={handleSubmit} 
+                    isProcessing={isProcessing} 
+                />
             </main>
         </>
     );
